@@ -33,3 +33,7 @@ h3 { font-size: clamp(1.3rem, 4vw, 2rem); line-height: 1.15; margin: .25em 0 .5e
 footer { margin-top: 4rem !important; border-top: 1px solid var(--line); color: var(--soft); }
 @media (max-width: 40rem) { .projects { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+
+.demo-video { margin: 1.25rem 0; }
+.demo-video video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #10232d; border-radius: .65rem; }
+.demo-video figcaption { margin-top: .65rem; color: var(--soft); font-size: .9rem; }

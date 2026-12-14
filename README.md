@@ -4,7 +4,7 @@ Hi, I’m Daniel Carrasquilla<br><br>I’m a lawyer with experience in document 
 
 ## Projects
 
-- **Document workflow automation (RPA)** — I built a tool to automate repetitive document tasks. A pilot recorded 540 runs over two months. I’m preparing a public demo with fictional documents.
+- **Document workflow automation (RPA)** — I built a tool to automate repetitive document tasks. A pilot recorded 540 runs over two months. [Watch the redacted workflow demonstration and read the case study.](https://danijoca.github.io/danijoca/case-study.html) A public code reproduction is in preparation.
 - **Legal document generator** — An interactive form that uses rules to generate a legal document. Planned.
 - **Regulatory reporting pipeline** — A Python and SQL demo that transforms synthetic transaction data into a report and checks the results. Planned.
 

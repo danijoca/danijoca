@@ -23,9 +23,20 @@
       <dl class="metric"><div><dt>Runs in two months</dt><dd>540</dd></div><div><dt>Estimated time saved</dt><dd>21.2 h</dd></div><div><dt>Estimated savings</dt><dd>COP 809,000</dd></div></dl>
     </section>
     <section class="card" aria-labelledby="demo">
-      <h2 id="demo">Public demo in preparation</h2>
-      <p>The demo will show one workflow from input to output using fictional documents. The video and source code will be linked here when ready.</p>
-      <ol class="flow"><li>Fictional input document</li><li>Automated processing step</li><li>Output to verify</li></ol>
+      <h2 id="demo">Workflow demonstration</h2>
+      <p>Compare manual PDF-to-form entry with the automated workflow. The original screen details have been obscured for public viewing. The edited excerpts are illustrative, and the pilot metrics above were recorded separately.</p>
+      <figure class="demo-video">
+        <video controls playsinline preload="metadata" aria-label="Redacted RPA workflow demonstration">
+          <source src="media/rpa-demo.mp4" type="video/mp4">
+          <a href="media/rpa-demo.mp4">Open the demonstration video</a>
+        </video>
+        <figcaption>Silent recording with on-screen English annotations. Includes manual entry, automated reference and notes entry, and verification of related records.</figcaption>
+      </figure>
+      <ol class="flow"><li>Consult the PDF and identify relevant fields</li><li>Use Selenium to populate the web form</li><li>Check the registered document and related records</li></ol>
+    </section>
+    <section class="card" aria-labelledby="implementation">
+      <h2 id="implementation">Implementation</h2>
+      <p>I identified repetitive steps in the document process, built the Python and Selenium automation, and monitored recorded runs in Google Sheets. The pilot was used within a five-person team. A public reproduction using synthetic documents and instructions is in preparation.</p>
     </section>
   </main>
   <footer class="wrap bar"><span>Daniel Carrasquilla</span><a href="./#projects">All projects</a></footer>
