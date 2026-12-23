@@ -24,15 +24,17 @@
     </section>
     <section class="card" aria-labelledby="demo">
       <h2 id="demo">Workflow demonstration</h2>
-      <p>Compare manual entry with Selenium using two different documents. From 0:13 to 0:22, watch the robot fill <strong>Referencia</strong> (reference) and <strong>Observaciones</strong> (notes).</p>
+      <p>The operator copies text from a PDF, pastes it into two fields, then returns to the PDF for the filing number (<em>radicado</em>). Python extracts those values directly. Selenium fills the form and searches for the related record.</p>
       <figure class="demo-video">
         <video controls playsinline preload="metadata" aria-label="Original side-by-side recording of Reference and Notes entry">
-          <source src="media/rpa-workflow.mp4" type="video/mp4">
-          <a href="media/rpa-workflow.mp4">Open the original demonstration clip</a>
+          <source src="media/rpa-normal.mp4" type="video/mp4">
+          <a href="media/rpa-normal.mp4">Open the original demonstration clip</a>
         </video>
-        <figcaption>37 seconds · Original recordings with cuts, slow motion and selected details masked. The timer shows the source recording. Pilot savings were estimated separately. <a href="media/rpa-demo-legible.mp4">View the illustrated example with synthetic data.</a></figcaption>
+        <figcaption>Normal speed · Edited excerpts from two different documents. Identifiers are partially masked. <a href="media/rpa-demo-legible.mp4">View the illustrated example with synthetic data.</a></figcaption>
       </figure>
-      <ol class="flow"><li>Consult the PDF and identify relevant fields</li><li>Use Selenium to populate the web form</li><li>Check the registered document and related records</li></ol>
+      <ol class="flow"><li>00:10 · Reference and notes</li><li>00:22 · Filing number lookup</li><li>00:32 · Execution dashboard</li></ol>
+      <h3>What gets logged</h3>
+      <p>The final dashboard shows four selected entries from a local log, with run times and outcomes. The status column makes failed runs easy to spot. The two-month pilot totals come from separate Google Sheets tracking. The edited clips illustrate the steps and cannot be used to calculate time savings.</p>
     </section>
     <section class="card" aria-labelledby="implementation">
       <h2 id="implementation">Implementation</h2>
