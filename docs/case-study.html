@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Document workflow automation | Daniel Carrasquilla</title>
   <link rel="stylesheet" href="styles.css">
+<style>#impact{scroll-margin-top:1rem}#impact p,#impact small{color:var(--soft)}#impact h3{font-size:1.35rem}#impact .filters,#impact .compare{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;margin:1.6rem 0}#impact .filters{grid-template-columns:1fr 1fr auto;align-items:end;gap:.75rem}
+#impact select,#impact button{display:block;padding:.7rem;border:1px solid #8ba499;background:white;color:var(--ink);border-radius:.55rem;font:inherit;width:100%;min-width:0;cursor:pointer}#impact button{background:var(--dark);color:white}#impact label{min-width:0;font-weight:650;font-size:.94rem}#impact select{margin-top:.35rem;font-weight:450}#impact .compare>div{padding:1.4rem;min-width:0}#impact .compare{border:1px solid var(--line);border-radius:.85rem;overflow:hidden;align-items:stretch;gap:0}
+#impact .scenario{background:#e6f4ec}#impact .scenario label,#impact .row{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:1rem}#impact input{width:100%;accent-color:#156244;cursor:pointer;margin:.7rem 0}#impact .big{font-size:clamp(1.75rem,4vw,2.45rem);font-weight:750;letter-spacing:-.05em;margin-top:1rem;color:var(--ink);line-height:1.2}
+#impact .track{display:flex;height:13px;background:#eaf0ed;border-radius:5px;overflow:hidden;margin:.4rem 0}#impact .track i{display:block}#impact .key{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;font-size:.94rem}#impact .key i{display:inline-block;width:10px;height:10px;margin-right:.4rem;border-radius:2px}
+#impact .log{border-top:1px solid var(--line);padding-top:1.3rem}#impact .metric{margin:.5rem 0 1rem}#impact .metric dd{font-size:1.65rem}#impact details{margin-top:1.4rem}#impact summary{cursor:pointer;font-weight:700}#impact details p{margin-top:.8rem}#impact .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:780px){#impact .filters,#impact .compare{grid-template-columns:minmax(0,1fr)}#impact .compare>div{padding:1rem}#impact select{font-size:.86rem}}</style>
 </head>
 <body>
   <header class="wrap bar"><a class="brand" href="./">Daniel Carrasquilla</a><nav aria-label="Main navigation"><a href="./#projects">All projects</a><a href="https://github.com/danijoca">GitHub</a></nav></header>
@@ -16,31 +22,81 @@
     </div>
     <section class="card" aria-labelledby="problem">
       <h2 id="problem">What I automated</h2>
-      <p>After working through the team’s document process, I identified recurring manual steps and developed a tool to automate them. I used Google Sheets to track runs during the two-month pilot.</p>
+      <p>Filing a document meant moving between a PDF and a web form, copying the same text twice and looking up the related filing number. I used Python to read the PDF and Selenium to enter the data and link the records. Once launched, the robot can run while the operator works on another task.</p><a class="button" href="#impact">Explore the run data ↓</a>
     </section>
     <section class="feature" aria-labelledby="results">
       <h2 id="results">Pilot results</h2>
-      <dl class="metric"><div><dt>Runs in two months</dt><dd>540</dd></div><div><dt>Estimated time saved</dt><dd>21.2 h</dd></div><div><dt>Estimated savings</dt><dd>COP 809,000</dd></div></dl>
+      <dl class="metric"><div><dt>Runs in two months</dt><dd>540</dd></div><div><dt>Time saved · log estimate</dt><dd>21.2 h</dd></div><div><dt>Estimated time value</dt><dd>COP 809,000</dd></div></dl><p>These historical estimates include some unsuccessful attempts. The dashboard separates completed runs.</p>
     </section>
     <section class="card" aria-labelledby="demo">
       <h2 id="demo">Workflow demonstration</h2>
-      <p>The operator copies text from a PDF, pastes it into two fields, then returns to the PDF for the filing number (<em>radicado</em>). Python extracts those values directly. Selenium fills the form and searches for the related record.</p>
+      <p>Follow the operator on the left and the automation on the right. Both register a PDF and link it to an earlier record. The examples use different documents.</p>
       <figure class="demo-video">
         <video controls playsinline preload="metadata" aria-label="Original side-by-side recording of Reference and Notes entry">
-          <source src="media/rpa-normal.mp4" type="video/mp4">
-          <a href="media/rpa-normal.mp4">Open the original demonstration clip</a>
+          <source src="media/rpa-parallel.mp4" type="video/mp4">
+          <a href="media/rpa-parallel.mp4">Open the original demonstration clip</a>
         </video>
-        <figcaption>Normal speed · Edited excerpts from two different documents. Identifiers are partially masked. <a href="media/rpa-demo-legible.mp4">View the illustrated example with synthetic data.</a></figcaption>
+        <figcaption>1:21 · Normal speed with cuts and reading pauses. Timings below come from the log. Identifiers are partially masked. <a href="media/rpa-demo-legible.mp4">View the illustrated example with synthetic data.</a></figcaption>
       </figure>
-      <ol class="flow"><li>00:10 · Reference and notes</li><li>00:22 · Filing number lookup</li><li>00:32 · Execution dashboard</li></ol>
-      <h3>What gets logged</h3>
-      <p>The final dashboard shows four selected entries from a local log, with run times and outcomes. The status column makes failed runs easy to spot. The two-month pilot totals come from separate Google Sheets tracking. The edited clips illustrate the steps and cannot be used to calculate time savings.</p>
-    </section>
+      <ol class="flow"><li>00:23 · Reference and notes</li><li>00:39 · Filing number lookup</li><li>00:59 · Time per filing</li></ol>
+</section>
+<section class="card" id="impact" aria-labelledby="impact-title">
+<p class="label">INTERACTIVE DASHBOARD &nbsp; / &nbsp; 2026</p>
+<h2 id="impact-title">How much time does one run save?</h2>
+<p>Compare how long a task takes with how much time it needs from a person. Start with the filing workflows shown above or explore all four modules.</p>
+<div class="filters">
+<label>Reporting window<select id="period"><option value="0">Pilot · Sep 9 – Nov 12 · 540 runs</option><option value="1">Full log · Sep 9 – Dec 15 · 564 runs</option></select></label>
+<label>Workflow<select id="module"><option value="f">Both filing workflows</option><option value="all">All workflows</option><option value="0">Filing only</option><option value="1">Filing + closure</option><option value="2">Email delivery</option><option value="3">Bulk download</option></select></label>
+<button id="reset" type="button">Reset</button></div>
+<div id="outcomes"></div>
+<div class="compare">
+<div><h3>Average task duration</h3><p id="basis"></p><div id="bars"></div>
+<p class="big" id="delta"></p><p>less elapsed time per comparable run</p></div>
+<div class="scenario"><h3>Operator time freed</h3>
+<p>Assume the robot runs unattended. How long does the operator spend starting and reviewing each run?</p>
+<label for="seconds">Hands-on time <output id="hands" for="seconds"></output></label>
+<input id="seconds" type="range" min="0" max="180" step="5" value="0">
+<p class="big" id="free"></p><p id="sum"></p><small>Scenario only. Hands-on time was not measured. Unsuccessful attempts are excluded.</small></div>
+</div>
+<div class="log"><h3>Source log · all attempts in selection</h3><dl class="metric" id="logstats"></dl>
+<p>The source counts some savings on errors and partial runs. These figures reproduce the log and do not measure operator availability.</p></div>
+<details><summary>How the numbers work</summary>
+<p><b>Outcomes.</b> Completed combines Exito, CONFIRMADO and COMPLETADO. Review combines PARCIAL and PENDIENTE_REVISION. Failed combines Error and FALLO_CRITICO. These groupings differ from the spreadsheet’s success-rate formula.</p>
+<p><b>Comparable runs.</b> Only completed entries with positive manual and robot times qualify. Manual times are estimates. Robot times are recorded durations. The difference is calculated before rounding.</p>
+<p><b>Operator time.</b> Manual estimate minus the seconds you set for launch and review. Robot runtime can overlap with other work. Do not add the two savings figures together.</p>
+<p><b>Source log.</b> Sum of recorded time saved across every selected attempt, including negative values, divided by attempts for the per-run figure. The pilot covers the first 540 records. Its estimated time value uses COP 38,150 per hour, rounded to the nearest thousand pesos for display. This values time and does not establish a reduction in spending. This is an aggregated Google Sheets snapshot through December 15, 2026. No live connection or individual records are exposed.</p></details>
+<p class="sr" aria-live="polite" id="announce"></p>
+<noscript>Enable JavaScript to change filters. Across 131 comparable pilot filings, average duration fell from 5 min 05 s to 2 min 19 s.</noscript>
+</section>
     <section class="card" aria-labelledby="implementation">
       <h2 id="implementation">Implementation</h2>
       <p>I identified repetitive steps in the document process, built the Python and Selenium automation, and monitored recorded runs in Google Sheets. The pilot was used within a five-person team. A public reproduction using synthetic documents and instructions is in preparation.</p>
     </section>
   </main>
   <footer class="wrap bar"><span>Daniel Carrasquilla</span><a href="./#projects">All projects</a></footer>
+<script>(()=>{
+const series=[[{"n":121,"ok":86,"check":4,"log":19005,"pairs":82,"man":21120,"bot":6983.7},{"n":212,"ok":57,"check":86,"log":29445,"pairs":49,"man":18840,"bot":11224},{"n":177,"ok":101,"check":0,"log":17698.3,"pairs":101,"man":18180,"bot":5023.5},{"n":30,"ok":30,"check":0,"log":10170,"pairs":2,"man":2310,"bot":660}],[{"n":137,"ok":90,"check":4,"log":19351.4,"pairs":86,"man":22140,"bot":7657.3},{"n":213,"ok":57,"check":86,"log":29445,"pairs":49,"man":18840,"bot":11224},{"n":177,"ok":101,"check":0,"log":17698.3,"pairs":101,"man":18180,"bot":5023.5},{"n":37,"ok":37,"check":0,"log":10800,"pairs":2,"man":2310,"bot":660}]];
+const el=id=>document.getElementById(id);
+const print=(id,t)=>el(id).textContent=t;
+function duration(x){const v=Math.round(Math.abs(x));return (x<0?'−':'')+(v>=60?Math.floor(v/60)+'m ':'')+(v%60)+'s'}
+function draw(){
+const choice=el('module').value;
+const data=series[el('period').value].filter((_,i)=>choice==='all'||(choice==='f'?i<2:i===Number(choice)));
+const sum=k=>data.reduce((n,d)=>n+d[k],0);
+const n=sum('n'),ok=sum('ok'),check=sum('check'),m=sum('pairs'),a=sum('man')/m,b=sum('bot')/m,h=Number(el('seconds').value),diff=a-b;
+const groups=[['Completed',ok,'#186349'],['Review',check,'#d09832'],['Failed',n-ok-check,'#a24b41']];
+const fill=(w,c)=>'<i style="width:'+w+'%;background:'+c+'"></i>';
+el('outcomes').innerHTML='<b>'+n+' attempts</b><div class="track">'+groups.map(([,v,c])=>fill(100*v/n,c)).join('')+'</div><div class="key">'+groups.map(([t,v,c])=>'<span>'+fill(0,c).replace('width:0%;','')+t+' <b>'+v+'</b> · '+(100*v/n).toFixed(1)+'%</span>').join('')+'</div>';
+print('basis',m+' of '+ok+' completed runs have both times above zero.'+(m<10?' Small sample.':''));
+el('bars').innerHTML=[['Manual estimate',a,'#708690'],['Robot runtime',b,'#186349']].map(([t,v,c])=>'<div class="row">'+t+'<b>'+duration(v)+'</b></div><div class="track">'+fill(100*v/Math.max(a,b),c)+'</div>').join('');
+print('delta',duration(diff));print('hands',duration(h));print('free',(h===0?'Up to ':'')+duration(a-h));
+print('sum','per comparable run · '+((a-h)*m/3600).toFixed(1)+' h across '+m+' runs');
+const saved=sum('log');
+el('logstats').innerHTML=[['Attempts',n],['Reported time saved',(saved/3600).toFixed(2)+' h'],['Reported per attempt',duration(saved/n)]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+print('announce',n+' attempts. '+duration(diff)+' shorter per comparable run. Operator scenario '+duration(a-h)+'.');
+}
+['period','module','seconds'].forEach(id=>el(id).addEventListener('input',draw));
+el('reset').addEventListener('click',()=>{el('period').value='0';el('module').value='f';el('seconds').value='0';draw()});draw();
+})();</script>
 </body>
 </html>
